@@ -233,18 +233,18 @@ MediSlot achieves **Richardson Maturity Model Level 2** because it exposes disti
 
 `GET /api/v1/doctors` caches the doctor list under key `doctors:all` with `TTL = 60` seconds and returns `X-Cache: MISS` (MongoDB query) or `X-Cache: HIT` (cached response). Updating a doctor via `PATCH /api/v1/doctors/:id` deletes `doctors:all`.
 
-Measured locally against `127.0.0.1:27017` (`node` fetch timing over 3 fresh MISS calls and 3 consecutive HIT calls):
+Measured against the configured MongoDB Atlas cluster (`medislot` database, over 3 fresh MISS calls and 3 consecutive HIT calls):
 
 | Request | Response Time |
 |---|---|
-| MISS 1 | `8.23 ms` |
-| MISS 2 | `2.47 ms` |
-| MISS 3 | `1.89 ms` |
-| **Average MISS** | **`4.20 ms`** |
-| HIT 1 | `1.17 ms` |
-| HIT 2 | `1.07 ms` |
-| HIT 3 | `0.74 ms` |
-| **Average HIT** | **`0.99 ms`** |
+| MISS 1 | `55.79 ms` |
+| MISS 2 | `60.27 ms` |
+| MISS 3 | `60.84 ms` |
+| **Average MISS** | **`58.97 ms`** |
+| HIT 1 | `4.52 ms` |
+| HIT 2 | `2.76 ms` |
+| HIT 3 | `1.28 ms` |
+| **Average HIT** | **`2.85 ms`** |
 
 ### How to Measure in Postman or Thunder Client
 1. Clear or wait 60s (or toggle a doctor via `PATCH /api/v1/doctors/:id`) so the cache is cold.
